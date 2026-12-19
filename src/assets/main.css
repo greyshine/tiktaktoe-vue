@@ -9,14 +9,14 @@
   --color-muted: #566074;
   --color-focus: #0f172a;
   --color-cell-bg: #fbf8f2;
-  --color-cell-border: #e4dccf;
-  --color-cell-hover-border: #b9c4da;
+  --color-cell-border: #8f8677;
+  --color-cell-hover-border: #64748b;
   --color-x: #1d4ed8;
   --color-x-soft: #e5edff;
-  --color-o: #c2410c;
+  --color-o: #9a3412;
   --color-o-soft: #ffedd5;
   --color-win-bg: #fef3c7;
-  --color-win-border: #d97706;
+  --color-win-border: #b45309;
   --shadow-card: 0 30px 70px -34px rgba(24, 34, 53, 0.45), 0 12px 28px -18px rgba(24, 34, 53, 0.25);
 
   font-family: var(--font-sans);

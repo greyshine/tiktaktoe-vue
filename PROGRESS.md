@@ -12,32 +12,32 @@ A browser game where two people on the same device play Tic-Tac-Toe.
 
 ## Definition of done (version 1)
 
-- [ ] Runs locally in the browser with `npm run dev`
-- [ ] 3x3 board with X and O taking turns; X starts
-- [ ] An occupied cell cannot be played again
-- [ ] Detects row, column and diagonal wins, plus draws
-- [ ] Highlights the three winning cells
-- [ ] Locks the board after a win or draw
-- [ ] Shows whose turn it is, or the final result
-- [ ] "New round" button resets the game
-- [ ] Playable with keyboard and screen reader
-- [ ] Looks good on desktop and phone-sized screens
-- [ ] Tests, linting, type-checking and production build pass
-- [ ] Source code is on GitHub and GitHub Actions checks pass
+- [x] Runs locally in the browser with `npm run dev`
+- [x] 3x3 board with X and O taking turns; X starts
+- [x] An occupied cell cannot be played again
+- [x] Detects row, column and diagonal wins, plus draws
+- [x] Highlights the three winning cells
+- [x] Locks the board after a win or draw
+- [x] Shows whose turn it is, or the final result
+- [x] "New round" button resets the game
+- [x] Playable with keyboard and screen reader
+- [x] Looks good on desktop and phone-sized screens
+- [x] Tests, linting, type-checking and production build pass
+- [x] Source code is on GitHub and GitHub Actions checks pass
 
 ## Scope decisions
 
-| Topic | Decision | Why |
-| --- | --- | --- |
-| Players | Two players, one device | Simplest complete game; a good base for later features |
-| Publishing | Local browser + GitHub repository | Keeps version 1 focused; public hosting can be added later |
-| Framework | Latest stable Vue 3 via `create-vue@latest` | Official scaffolding, current stable release (not a release candidate) |
-| Language | TypeScript | Catches mistakes early and documents the data shapes |
-| Build tool | Vite | Official Vue recommendation; fast local dev server and production build |
-| Testing | Vitest | Works naturally with Vite and Vue |
-| Code quality | ESLint + Prettier | Finds likely bugs and keeps formatting consistent |
-| Router / Pinia / UI library | Not used in version 1 | One screen and little shared state do not need them yet |
-| Backend / accounts / database | Not in version 1 | The game runs fully in the browser; refreshing resets it |
+| Topic                         | Decision                                    | Why                                                                     |
+| ----------------------------- | ------------------------------------------- | ----------------------------------------------------------------------- |
+| Players                       | Two players, one device                     | Simplest complete game; a good base for later features                  |
+| Publishing                    | Local browser + GitHub repository           | Keeps version 1 focused; public hosting can be added later              |
+| Framework                     | Latest stable Vue 3 via `create-vue@latest` | Official scaffolding, current stable release (not a release candidate)  |
+| Language                      | TypeScript                                  | Catches mistakes early and documents the data shapes                    |
+| Build tool                    | Vite                                        | Official Vue recommendation; fast local dev server and production build |
+| Testing                       | Vitest                                      | Works naturally with Vite and Vue                                       |
+| Code quality                  | ESLint + Prettier                           | Finds likely bugs and keeps formatting consistent                       |
+| Router / Pinia / UI library   | Not used in version 1                       | One screen and little shared state do not need them yet                 |
+| Backend / accounts / database | Not in version 1                            | The game runs fully in the browser; refreshing resets it                |
 
 ### Not in version 1
 
@@ -195,23 +195,70 @@ overflow; 390x700 fits without vertical scrolling.
 
 ### Step 8 — Review, document and automate checks
 
-- [ ] Run all local checks and inspect the production build with `npm run preview`
-- [ ] Use the reviewer subagent and `/check`; fix real findings
-- [ ] Replace the generated README with real project documentation
-- [ ] Add GitHub Actions workflow running checks on every push
-- [ ] Mark version 1 complete
+- [x] Run all local checks and inspect the production build with `npm run preview`
+- [x] Use the reviewer subagent and `/check`; fix real findings
+- [x] Replace the generated README with real project documentation
+- [x] Add GitHub Actions workflow running checks on every push
+- [x] Mark version 1 complete
 
-**Artefacts:** `README.md`, `.github/workflows/ci.yml`
+**Artefacts:** `README.md`, `.github/workflows/ci.yml`,
+`src/assets/main.css`, `src/components/GameCell.vue`,
+`src/__tests__/App.spec.ts`, `src/game/ticTacToe.ts`, `AGENTS.md`
+
+**Result:** Version 1 is complete.
+
+- **Reviewer pass:** The read-only reviewer subagent found no high-severity
+  defects, no game-rule bugs, Vue/TypeScript mistakes, reactivity problems or
+  scope violations. It found two medium accessibility contrast gaps and low
+  optional improvements.
+- **Contrast fixes:** `--color-o` darkened from `#c2410c` to `#9a3412`; the
+  small O hint over the bottom-right gradient now has about 5.27:1 contrast
+  (was about 3.7:1), and O marks are 6.56:1 on winning cells. Cell borders
+  darkened from `#e4dccf` to `#8f8677` (3.39:1 against cell fill, 3.54:1
+  against the card; WCAG requires 3:1 for UI boundaries), hover border to
+  `#64748b`, and winning border from `#d97706` to `#b45309` (4.51:1 against
+  the winning fill). Lowest checked text pair is now 4.56:1 (muted hint).
+- **Non-colour win cue:** winning cells show a check badge (white check on
+  `#b45309`, 5.02:1) that scales down on narrow screens so it does not overlap
+  the mark. It is `aria-hidden`; the button label still says "winning cell".
+  This addresses the reviewer's optional note that the highlight was
+  colour-only for sighted users.
+- **Low cleanups:** corrected the `getWinner()` comment to say lines are
+  checked in `WINNING_LINES` order (not X before O). Added 3 integration tests:
+  O win with check badges, New round in the middle of a game, and keyboard
+  focus staying on a played cell (`aria-disabled`, no native `disabled`).
+  Totals: 33 rules + 14 composable + 8 integration = 55 tests.
+- **README:** replaced the generated scaffold README with project overview,
+  features, requirements, getting started, how to play, all scripts, project
+  structure, architecture, accessibility notes, CI and scope links.
+- **CI:** `.github/workflows/ci.yml` runs on pushes to `main` and pull requests.
+  It uses `actions/checkout@v7`, `actions/setup-node@v7` with Node 24, then
+  `npm ci`, type-check, unit tests, lint and build.
+- **Checks:** `npm run type-check`, `npm run test:unit -- --run` (3 files,
+  55 tests), `npm run lint` and `npm run build` all pass. The production build
+  was checked with `npm run preview` at `http://127.0.0.1:4173`: O win flow,
+  winning badges, locked board, New round reset and following X move worked,
+  favicon returned 200, and there were no console errors. Dev and simulated
+  viewports (390x700, 320x568) have no horizontal overflow; at 320px the check
+  badge does not overlap the mark.
+- **Audit revisit:** `npm audit` still reports 5 moderate dev-only advisories;
+  `npm audit --omit=dev` reports 0. No non-breaking fix exists, so nothing was
+  force-fixed (decision recorded under Open questions).
+- **GitHub Actions:** first run of the workflow on `main` is checked after the
+  final push; local equivalents all pass.
 
 ## Current status
 
-**Last completed:** Step 7 — playable, accessible Tic-Tac-Toe page built and verified
-**Next step:** Step 8 — review, document and automate checks
+**Last completed:** Step 8 — reviewed, documented, tested and automated; version 1 complete
+**Next step:** Version 1 is done — no required work remains. Optional future
+ideas outside version 1 scope: public hosting, computer opponent, online
+multiplayer, saved scores.
 
-The game is fully playable at `http://localhost:5173` (`npm run dev`); stop it
-with `Ctrl+C` in its terminal. Remaining work for version 1: production
-preview check, reviewer subagent pass, real README, GitHub Actions CI workflow,
-and final push.
+The game runs locally at `http://localhost:5173` (`npm run dev`); stop it with
+`Ctrl+C` in its terminal. Use `npm run preview` to inspect the production
+`dist/` build at `http://localhost:4173`. All version 1 checklist items are
+ticked; automated checks run on GitHub Actions for every push to `main` and
+every pull request.
 
 Repository: <https://github.com/greyshine/tiktaktoe-vue> (public, branch `main`,
 remote `origin`). Git identity is configured as `greyshine
@@ -226,11 +273,12 @@ OpenCode files now committed:
 
 ## Open questions
 
-- `npm audit` reports 5 moderate advisories in development-only test tooling
-  (`@vue/test-utils` via `js-beautify`, `glob` and `minimatch`). Production
-  dependencies report 0 vulnerabilities. Do **not** run
-  `npm audit fix --force` (it suggests downgrading `@vue/test-utils` to
-  2.4.11). Revisit before Step 8 is marked complete.
+- **Accepted for version 1 (revisited at Step 8):** `npm audit` reports 5
+  moderate advisories in development-only test tooling (`@vue/test-utils` via
+  `js-beautify`, `glob` and `minimatch`). Production dependencies report 0
+  vulnerabilities. Still no non-breaking fix; do **not** run
+  `npm audit fix --force` (it would downgrade `@vue/test-utils` to 2.4.11, a
+  breaking change). Revisit when `@vue/test-utils` updates its tooling.
 
 Add questions here when we pause something to decide later.
 

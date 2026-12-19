@@ -51,8 +51,8 @@ export function getNextPlayer(player: Player): Player {
 
 /**
  * Return the winner and the three winning cells, or null if nobody has won.
- * X is checked before O in WINNING_LINES order; a legal game can never have
- * both.
+ * Lines are checked in WINNING_LINES order; a legal game can never have both
+ * X and O win.
  */
 export function getWinner(board: Board): WinResult | null {
   for (const line of WINNING_LINES) {

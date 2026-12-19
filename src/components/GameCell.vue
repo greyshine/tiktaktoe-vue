@@ -48,6 +48,18 @@ function handleClick(): void {
     @click="handleClick"
   >
     <span v-if="value" class="cell__mark" aria-hidden="true">{{ value }}</span>
+    <span v-if="winning" class="cell__win-badge" aria-hidden="true">
+      <svg viewBox="0 0 12 12" focusable="false">
+        <path
+          d="M2.5 6.2 4.9 8.6 9.5 3.6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
   </button>
 </template>
 
@@ -114,6 +126,25 @@ function handleClick(): void {
 
 .cell--winning .cell__mark {
   animation: win-pop 360ms ease both;
+}
+
+.cell__win-badge {
+  position: absolute;
+  top: clamp(0.15rem, 0.8vw, 0.35rem);
+  right: clamp(0.15rem, 0.8vw, 0.35rem);
+  display: grid;
+  place-items: center;
+  width: clamp(0.85rem, 2.1vw, 1.2rem);
+  height: clamp(0.85rem, 2.1vw, 1.2rem);
+  border-radius: 999px;
+  background: var(--color-win-border);
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(120, 53, 15, 0.25);
+}
+
+.cell__win-badge svg {
+  width: clamp(0.55rem, 1.3vw, 0.75rem);
+  height: clamp(0.55rem, 1.3vw, 0.75rem);
 }
 
 @keyframes mark-in {

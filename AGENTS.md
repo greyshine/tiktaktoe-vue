@@ -37,6 +37,8 @@ Run these from the project root:
 - `npm run format` — format `src/` with Prettier
 - `npm run build` — type-check and build production files into `dist/`
 - `npm run preview` — serve the production build locally
+- `.github/workflows/ci.yml` — GitHub Actions runs type-check, tests, lint and
+  build on pushes to `main` and on pull requests
 
 ## Architecture and conventions
 
