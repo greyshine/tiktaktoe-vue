@@ -244,8 +244,9 @@ overflow; 390x700 fits without vertical scrolling.
 - **Audit revisit:** `npm audit` still reports 5 moderate dev-only advisories;
   `npm audit --omit=dev` reports 0. No non-breaking fix exists, so nothing was
   force-fixed (decision recorded under Open questions).
-- **GitHub Actions:** first run of the workflow on `main` is checked after the
-  final push; local equivalents all pass.
+- **GitHub Actions:** first workflow run (`CI #1`, push to `main`) passed on
+  GitHub:
+  <https://github.com/greyshine/tiktaktoe-vue/actions/runs/50548516206>.
 
 ## Current status
 
