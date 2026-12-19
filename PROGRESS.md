@@ -93,12 +93,21 @@ Git starts in Step 4.
 
 ### Step 4 — Put the project on GitHub
 
-- [ ] Initialise Git and commit the scaffold
-- [ ] Commit the OpenCode files separately
-- [ ] Create an empty repository on GitHub (browser)
-- [ ] Connect the remote and push `main`
+- [x] Initialise Git and commit the scaffold
+- [x] Commit the OpenCode files separately
+- [x] Create an empty repository on GitHub (browser)
+- [x] Connect the remote and push `main`
 
 **Artefacts:** Git history, GitHub repository
+
+**Result:** Local Git repository on branch `main`. Commits:
+`4265a2c` (Vue scaffold) and `a9abaf8` (project rules, progress log,
+OpenCode helpers). Public GitHub repository:
+<https://github.com/greyshine/tiktaktoe-vue>. Remote `origin` uses SSH
+(`git@github.com:greyshine/tiktaktoe-vue.git`); `main` tracks `origin/main`.
+The GitHub sign-in prompt in OpenCode's built-in browser could not use a
+passkey, so the empty repository was created in a normal browser. SSH
+authentication for pushes works.
 
 ### Step 5 — Build and test the game rules ("the referee")
 
@@ -140,14 +149,18 @@ Git starts in Step 4.
 
 ## Current status
 
-**Last completed:** Step 3 — OpenCode project rules, reviewer subagent and `/check` command added
-**Next step:** Step 4 — initialise Git, create the GitHub repository and push
+**Last completed:** Step 4 — local Git history created and project pushed to GitHub
+**Next step:** Step 5 — build and test the pure game-rules module
 
 The app currently shows the generated Vue demo page. The Tic-Tac-Toe code
 starts in Step 5. The local dev server runs at `http://localhost:5173`
 (`npm run dev`); stop it with `Ctrl+C` in its terminal.
 
-OpenCode files now in place:
+Repository: <https://github.com/greyshine/tiktaktoe-vue> (public, branch `main`,
+remote `origin`). Git identity is configured as `greyshine
+<di_sch@gmx.de>`; pushes authenticate over SSH.
+
+OpenCode files now committed:
 
 - `AGENTS.md` — loaded automatically; rules for working on this project
 - `.opencode/agents/reviewer.md` — invoke by asking OpenCode to "use the
