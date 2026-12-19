@@ -111,11 +111,22 @@ authentication for pushes works.
 
 ### Step 5 — Build and test the game rules ("the referee")
 
-- [ ] Pure TypeScript module for board, win and draw detection
-- [ ] Vitest tests for every win shape, draws and unfinished games
-- [ ] Tests pass
+- [x] Pure TypeScript module for board, win and draw detection
+- [x] Vitest tests for every win shape, draws and unfinished games
+- [x] Tests pass
 
-**Artefacts:** `src/game/ticTacToe.ts`, `src/game/ticTacToe.test.ts`
+**Artefacts:** `src/game/ticTacToe.ts`,
+`src/game/__tests__/ticTacToe.spec.ts`
+
+**Result:** Pure rules module with no Vue or DOM imports. Exports `Player`,
+`Cell`, `Board`, `BoardIndex`, `WinningLine`, `WinResult`, `WINNING_LINES`,
+`createEmptyBoard()`, `getNextPlayer()`, `getWinner()` and `isDraw()`.
+Tests cover all 8 winning lines for both X and O, empty/partial boards, no
+false wins, draws, a full board that is a win rather than a draw, and input
+immutability. Tests live under `__tests__` (not directly beside the module as
+first sketched) so the scaffold's `tsconfig.vitest.json` includes them in
+type-checking. 33 new tests (34 total with the demo test), type-check, lint
+and production build all pass.
 
 ### Step 6 — Connect the rules to Vue state
 
@@ -149,12 +160,13 @@ authentication for pushes works.
 
 ## Current status
 
-**Last completed:** Step 4 — local Git history created and project pushed to GitHub
-**Next step:** Step 5 — build and test the pure game-rules module
+**Last completed:** Step 5 — pure game rules implemented and tested
+**Next step:** Step 6 — connect the rules to Vue state with `useTicTacToe()`
 
-The app currently shows the generated Vue demo page. The Tic-Tac-Toe code
-starts in Step 5. The local dev server runs at `http://localhost:5173`
-(`npm run dev`); stop it with `Ctrl+C` in its terminal.
+The app still shows the generated Vue demo page; the rules module exists and
+is tested, but nothing connects it to Vue or the UI yet. That starts in Step 6.
+The local dev server runs at `http://localhost:5173` (`npm run dev`); stop it
+with `Ctrl+C` in its terminal.
 
 Repository: <https://github.com/greyshine/tiktaktoe-vue> (public, branch `main`,
 remote `origin`). Git identity is configured as `greyshine
@@ -190,6 +202,7 @@ Add questions here when we pause something to decide later.
 - **Composable:** a function that holds reusable reactive state and logic, such as the Tic-Tac-Toe game state.
 - **TypeScript:** JavaScript with type descriptions, so mistakes are caught before the page runs.
 - **Unit test:** an automated check of one small piece of logic. We use Vitest.
+- **Pure function:** a function whose result depends only on its inputs; it does not change its arguments, Vue state or the page. `getWinner()` is pure.
 - **Lint / format:** linting points out suspicious code; formatting keeps code style consistent.
 - **Build:** converting the source code into static files in `dist/` for production.
 - **Git commit:** a saved snapshot of the project at one point in time.

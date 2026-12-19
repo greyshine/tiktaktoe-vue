@@ -42,7 +42,10 @@ Run these from the project root:
 
 - Game rules belong in `src/game/ticTacToe.ts` as pure TypeScript functions.
   That file must not import Vue or touch the DOM.
-- Unit tests for the rules belong in `src/game/ticTacToe.test.ts`.
+- Unit tests for the rules belong in
+  `src/game/__tests__/ticTacToe.spec.ts`. The `__tests__` folder matters:
+  `tsconfig.vitest.json` includes `src/**/__tests__/*`, so tests elsewhere would
+  not be type-checked by `npm run type-check`.
 - Reactive game state belongs in `src/composables/useTicTacToe.ts`.
 - Vue components display state and emit events; do not put game rules in
   templates or components.
