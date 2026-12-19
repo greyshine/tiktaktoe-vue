@@ -150,15 +150,48 @@ connected yet.
 
 ### Step 7 — Build the playable page
 
-- [ ] Replace the demo page with the game board, cells and status area
-- [ ] Highlight winning cells; disable cells after the game ends
-- [ ] Add "New round" button
-- [ ] Keyboard and screen-reader friendly; responsive styling
-- [ ] Manual browser test script passes
+- [x] Replace the demo page with the game board, cells and status area
+- [x] Highlight winning cells; disable cells after the game ends
+- [x] Add "New round" button
+- [x] Keyboard and screen-reader friendly; responsive styling
+- [x] Manual browser test script passes
 
 **Artefacts:** `src/App.vue`, `src/components/GameBoard.vue`,
 `src/components/GameCell.vue`, `src/components/GameStatus.vue`,
-`src/assets/main.css`
+`src/assets/main.css`, `src/__tests__/App.spec.ts`, `index.html`,
+`public/favicon.svg`
+
+**Result:** The generated Vue demo page and its files were removed and
+replaced with the playable game:
+
+- `GameCell.vue`: real `<button>` per cell, X/O styling, winning highlight,
+  accessible labels ("Row 1, column 1, X, winning cell"), animated marks that
+  respect `prefers-reduced-motion`.
+- `GameBoard.vue`: responsive 3x3 CSS grid, maps board state to cells, emits
+  the chosen index.
+- `GameStatus.vue`: `role="status"` with `aria-live="polite"` and
+  `aria-atomic="true"`, status indicator, and the "New round" button.
+- `App.vue`: two-column editorial layout from 860px wide (text left, board
+  right); centered single column below. Title, helpful subtitle and X/O hint.
+- `main.css`: warm paper background, design tokens, global focus-visible ring;
+  X blue and O rust-orange marks, amber winning cells. Text colour pairs used
+  meet WCAG AA contrast (lowest checked 4.65:1). No external fonts or assets.
+- `index.html`: `lang="en"`, title "Tic-Tac-Toe", description, theme colour and
+  a new SVG favicon.
+
+**Accessibility choice:** cells use `aria-disabled="true"` instead of native
+`disabled`, so focus stays on the cell during keyboard play. Click/emit
+guards exist in `GameCell`, `GameBoard` and the composable. After a win or
+draw every cell is marked unavailable and ignores input.
+
+**Verification:** 5 new integration tests in `src/__tests__/App.spec.ts`
+(initial accessible UI, alternating marks and occupied cell, X win with
+highlight and locked board, draw, New round). Totals: 3 files, 52 tests.
+Type-check, lint and build pass. In the browser (desktop 1017x709): full game
+fits without scrolling, mouse and keyboard play work, X top-row win highlights
+the three cells, focus stays on the played cell, New round resets, and there
+are no console errors. Simulated 390x700 and 320x568 viewports: no horizontal
+overflow; 390x700 fits without vertical scrolling.
 
 ### Step 8 — Review, document and automate checks
 
@@ -172,13 +205,13 @@ connected yet.
 
 ## Current status
 
-**Last completed:** Step 6 — reactive game state composable implemented and tested
-**Next step:** Step 7 — build the playable page with board, cells and status
+**Last completed:** Step 7 — playable, accessible Tic-Tac-Toe page built and verified
+**Next step:** Step 8 — review, document and automate checks
 
-The app still shows the generated Vue demo page. The rules module and the
-`useTicTacToe()` composable exist and are tested, but no component uses them
-yet. That starts in Step 7. The local dev server runs at `http://localhost:5173`
-(`npm run dev`); stop it with `Ctrl+C` in its terminal.
+The game is fully playable at `http://localhost:5173` (`npm run dev`); stop it
+with `Ctrl+C` in its terminal. Remaining work for version 1: production
+preview check, reviewer subagent pass, real README, GitHub Actions CI workflow,
+and final push.
 
 Repository: <https://github.com/greyshine/tiktaktoe-vue> (public, branch `main`,
 remote `origin`). Git identity is configured as `greyshine
@@ -214,6 +247,9 @@ Add questions here when we pause something to decide later.
 - **Composable:** a function that holds reusable reactive state and logic, such as the Tic-Tac-Toe game state.
 - **`ref`:** a Vue wrapper around a value that Vue watches for changes. In script code you read and write it with `.value`; templates unwrap it automatically.
 - **`computed`:** a read-only Vue value calculated from other reactive values. It updates automatically when its inputs change, so derived facts like `winner` never go out of sync.
+- **ARIA attributes:** extra information for screen readers. `aria-label` names a button, `aria-disabled="true"` says it cannot be used right now, and `aria-live="polite"` announces status changes without interrupting.
+- **Responsive design:** CSS that adapts the layout to the screen size; here the page becomes two columns from 860px wide and stays one column on phones.
+- **Scoped CSS:** styles inside a `.vue` file that apply only to that component, so class names cannot clash across files.
 - **TypeScript:** JavaScript with type descriptions, so mistakes are caught before the page runs.
 - **Unit test:** an automated check of one small piece of logic. We use Vitest.
 - **Pure function:** a function whose result depends only on its inputs; it does not change its arguments, Vue state or the page. `getWinner()` is pure.

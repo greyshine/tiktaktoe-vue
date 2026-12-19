@@ -1,35 +1,83 @@
-@import './base.css';
+:root {
+  color-scheme: light;
+  --font-sans:
+    'Avenir Next', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    Arial, sans-serif;
+  --color-bg: #f4efe6;
+  --color-surface: #fffdf9;
+  --color-ink: #182235;
+  --color-muted: #566074;
+  --color-focus: #0f172a;
+  --color-cell-bg: #fbf8f2;
+  --color-cell-border: #e4dccf;
+  --color-cell-hover-border: #b9c4da;
+  --color-x: #1d4ed8;
+  --color-x-soft: #e5edff;
+  --color-o: #c2410c;
+  --color-o-soft: #ffedd5;
+  --color-win-bg: #fef3c7;
+  --color-win-border: #d97706;
+  --shadow-card: 0 30px 70px -34px rgba(24, 34, 53, 0.45), 0 12px 28px -18px rgba(24, 34, 53, 0.25);
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(29, 78, 216, 0.15), transparent 34rem),
+    radial-gradient(circle at 92% 88%, rgba(194, 65, 12, 0.14), transparent 36rem);
+  background-attachment: fixed;
+  line-height: 1.5;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(24, 34, 53, 0.11) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+  opacity: 0.42;
+}
 
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+button {
+  font: inherit;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+::selection {
+  color: var(--color-ink);
+  background: var(--color-x-soft);
 }

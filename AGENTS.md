@@ -49,11 +49,16 @@ Run these from the project root:
 - Reactive game state belongs in `src/composables/useTicTacToe.ts`; its tests
   belong in `src/composables/__tests__/useTicTacToe.spec.ts`.
 - Vue components display state and emit events; do not put game rules in
-  templates or components.
+  templates or components. `src/App.vue` wires the composable to
+  `src/components/GameBoard.vue`, `GameCell.vue` and `GameStatus.vue`.
+- UI integration tests belong in `src/__tests__/App.spec.ts`.
 - Style with plain CSS using grid/flexbox and custom properties. No CSS
-  framework.
+  framework. Shared design tokens and resets live in `src/assets/main.css`;
+  component-specific styles stay scoped in the `.vue` files.
 - Use real `<button>` elements for cells, visible focus styles, and an
-  `aria-live` region for the status text.
+  `aria-live` region for the status text. Cells use `aria-disabled` rather than
+  native `disabled` so keyboard focus stays on the played cell; keep the guard
+  in `GameCell`, `GameBoard` and the composable.
 - Follow the formatting and lint rules already configured in the project.
 
 ## Working rules
