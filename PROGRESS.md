@@ -130,11 +130,23 @@ and production build all pass.
 
 ### Step 6 — Connect the rules to Vue state
 
-- [ ] Composable that holds the board, current player and result
-- [ ] `play(index)` and `reset()` actions
-- [ ] Status text computed from the current state
+- [x] Composable that holds the board, current player and result
+- [x] `play(index)` and `reset()` actions
+- [x] Status text computed from the current state
 
-**Artefact:** `src/composables/useTicTacToe.ts`
+**Artefacts:** `src/composables/useTicTacToe.ts`,
+`src/composables/__tests__/useTicTacToe.spec.ts`
+
+**Result:** `useTicTacToe()` wraps the pure rules in Vue reactivity. It returns
+read-only `board` and `currentPlayer`, computed `winner`, `winningLine`,
+`isDraw`, `isGameOver` and `statusText`, plus `play(index)` and `reset()`.
+`play()` ignores invalid indexes, occupied cells and moves after the game has
+ended, and replaces the board instead of mutating it. The current player is
+switched only when the game continues; after a win or draw the last player
+stays in `currentPlayer`. Status texts: "Player X's turn", "Player X wins!",
+"It's a draw!". Tests use `__tests__` so they are included in type-checking.
+14 new tests (48 total), type-check, lint and production build pass. No UI is
+connected yet.
 
 ### Step 7 — Build the playable page
 
@@ -160,13 +172,13 @@ and production build all pass.
 
 ## Current status
 
-**Last completed:** Step 5 — pure game rules implemented and tested
-**Next step:** Step 6 — connect the rules to Vue state with `useTicTacToe()`
+**Last completed:** Step 6 — reactive game state composable implemented and tested
+**Next step:** Step 7 — build the playable page with board, cells and status
 
-The app still shows the generated Vue demo page; the rules module exists and
-is tested, but nothing connects it to Vue or the UI yet. That starts in Step 6.
-The local dev server runs at `http://localhost:5173` (`npm run dev`); stop it
-with `Ctrl+C` in its terminal.
+The app still shows the generated Vue demo page. The rules module and the
+`useTicTacToe()` composable exist and are tested, but no component uses them
+yet. That starts in Step 7. The local dev server runs at `http://localhost:5173`
+(`npm run dev`); stop it with `Ctrl+C` in its terminal.
 
 Repository: <https://github.com/greyshine/tiktaktoe-vue> (public, branch `main`,
 remote `origin`). Git identity is configured as `greyshine
@@ -200,6 +212,8 @@ Add questions here when we pause something to decide later.
 - **localhost:** your own computer, seen through a web address.
 - **Vue component:** a reusable piece of the page (for example, one game square), usually in a `.vue` file.
 - **Composable:** a function that holds reusable reactive state and logic, such as the Tic-Tac-Toe game state.
+- **`ref`:** a Vue wrapper around a value that Vue watches for changes. In script code you read and write it with `.value`; templates unwrap it automatically.
+- **`computed`:** a read-only Vue value calculated from other reactive values. It updates automatically when its inputs change, so derived facts like `winner` never go out of sync.
 - **TypeScript:** JavaScript with type descriptions, so mistakes are caught before the page runs.
 - **Unit test:** an automated check of one small piece of logic. We use Vitest.
 - **Pure function:** a function whose result depends only on its inputs; it does not change its arguments, Vue state or the page. `getWinner()` is pure.

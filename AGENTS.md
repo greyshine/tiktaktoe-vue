@@ -46,7 +46,8 @@ Run these from the project root:
   `src/game/__tests__/ticTacToe.spec.ts`. The `__tests__` folder matters:
   `tsconfig.vitest.json` includes `src/**/__tests__/*`, so tests elsewhere would
   not be type-checked by `npm run type-check`.
-- Reactive game state belongs in `src/composables/useTicTacToe.ts`.
+- Reactive game state belongs in `src/composables/useTicTacToe.ts`; its tests
+  belong in `src/composables/__tests__/useTicTacToe.spec.ts`.
 - Vue components display state and emit events; do not put game rules in
   templates or components.
 - Style with plain CSS using grid/flexbox and custom properties. No CSS
