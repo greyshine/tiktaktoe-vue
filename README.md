@@ -56,6 +56,7 @@ button and the board, then `Enter` or `Space` to place a mark.
 | `npm run lint`               | Runs oxlint and ESLint with automatic fixes                          |
 | `npm run format`             | Formats `src/` with Prettier                                         |
 | `npm run build`              | Type-checks and builds the production files into `dist/`             |
+| `npm run package`            | Builds the app and creates the deployable archive in `artifacts/`    |
 | `npm run preview`            | Serves the production build locally for a final check                |
 
 ## Project structure
@@ -75,7 +76,14 @@ src/
 │   ├── ticTacToe.ts        Pure game rules (no Vue, no DOM)
 │   └── __tests__/          Rule tests
 └── __tests__/App.spec.ts   Integration tests for the page
+
+scripts/
+└── package.mjs             Creates the deployable archive and checksum
 ```
+
+`npm run build` writes production files to `dist/`. `npm run package` also
+writes the release archive and checksum to `artifacts/`. Both folders are
+generated and ignored by Git.
 
 ### How the pieces fit together
 
@@ -104,6 +112,36 @@ along with the application code.
 - Focus outlines are visible, text and cell borders meet WCAG AA contrast, and
   animations are turned off when reduced motion is requested.
 
+## Building and deploying the release artifact
+
+```sh
+npm run package
+```
+
+This builds the production files (with type-checking) and writes:
+
+- `artifacts/tictactoe-1.0.0.tar.gz` — the static site, with `index.html`,
+  `favicon.svg` and `assets/` at the top level of the archive
+- `artifacts/tictactoe-1.0.0.tar.gz.sha256` — a SHA-256 checksum of the archive
+
+The archive is rebuilt from source and ignored by Git. The server does not need
+Node.js or npm; any web server that serves static files works (nginx, Apache,
+Caddy, a shared host, and so on). Serve the extracted files at the domain root,
+because the asset URLs start with `/assets/`. To deploy under a subfolder,
+configure Vite's `base` option and rebuild.
+
+On a Linux server, copy both files from `artifacts/` and run:
+
+```sh
+sha256sum -c tictactoe-1.0.0.tar.gz.sha256
+sudo mkdir -p /var/www/tic-tac-toe
+sudo tar -xzf tictactoe-1.0.0.tar.gz -C /var/www/tic-tac-toe
+```
+
+Then point the web server's document root at `/var/www/tic-tac-toe` and open its
+address in a browser. On macOS, use `shasum -a 256 -c` instead of
+`sha256sum -c`.
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs the same checks as the local workflow on every
@@ -111,8 +149,10 @@ push to `main` and on pull requests: type-check, unit tests, lint and build.
 
 ## Scope and planning
 
-Version 1 is a local browser game with its source on GitHub; public hosting,
-computer opponents, online multiplayer, accounts, saved scores, sound, Vue
-Router, Pinia and UI libraries are intentionally left out. The roadmap,
-decisions and current status are recorded in [`PROGRESS.md`](./PROGRESS.md).
-Rules for working on the project are in [`AGENTS.md`](./AGENTS.md).
+Version 1 is a local browser game with its source on GitHub and a deployable
+static build made with `npm run package`. We do not host it publicly as part of
+this project. Computer opponents, online multiplayer, accounts, saved scores,
+sound, Vue Router, Pinia and UI libraries are intentionally left out. The
+roadmap, decisions and current status are recorded in
+[`PROGRESS.md`](./PROGRESS.md). Rules for working on the project are in
+[`AGENTS.md`](./AGENTS.md).

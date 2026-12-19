@@ -27,17 +27,18 @@ A browser game where two people on the same device play Tic-Tac-Toe.
 
 ## Scope decisions
 
-| Topic                         | Decision                                    | Why                                                                     |
-| ----------------------------- | ------------------------------------------- | ----------------------------------------------------------------------- |
-| Players                       | Two players, one device                     | Simplest complete game; a good base for later features                  |
-| Publishing                    | Local browser + GitHub repository           | Keeps version 1 focused; public hosting can be added later              |
-| Framework                     | Latest stable Vue 3 via `create-vue@latest` | Official scaffolding, current stable release (not a release candidate)  |
-| Language                      | TypeScript                                  | Catches mistakes early and documents the data shapes                    |
-| Build tool                    | Vite                                        | Official Vue recommendation; fast local dev server and production build |
-| Testing                       | Vitest                                      | Works naturally with Vite and Vue                                       |
-| Code quality                  | ESLint + Prettier                           | Finds likely bugs and keeps formatting consistent                       |
-| Router / Pinia / UI library   | Not used in version 1                       | One screen and little shared state do not need them yet                 |
-| Backend / accounts / database | Not in version 1                            | The game runs fully in the browser; refreshing resets it                |
+| Topic                         | Decision                                                                | Why                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Players                       | Two players, one device                                                 | Simplest complete game; a good base for later features                                          |
+| Publishing                    | Local browser + GitHub repository                                       | Keeps version 1 focused; public hosting can be added later                                      |
+| Deployment artifact           | `npm run package` builds `artifacts/tictactoe-1.0.0.tar.gz` + `.sha256` | Ready to deploy on any static server; server needs no Node.js; hosting is still not set up here |
+| Framework                     | Latest stable Vue 3 via `create-vue@latest`                             | Official scaffolding, current stable release (not a release candidate)                          |
+| Language                      | TypeScript                                                              | Catches mistakes early and documents the data shapes                                            |
+| Build tool                    | Vite                                                                    | Official Vue recommendation; fast local dev server and production build                         |
+| Testing                       | Vitest                                                                  | Works naturally with Vite and Vue                                                               |
+| Code quality                  | ESLint + Prettier                                                       | Finds likely bugs and keeps formatting consistent                                               |
+| Router / Pinia / UI library   | Not used in version 1                                                   | One screen and little shared state do not need them yet                                         |
+| Backend / accounts / database | Not in version 1                                                        | The game runs fully in the browser; refreshing resets it                                        |
 
 ### Not in version 1
 
@@ -248,18 +249,52 @@ overflow; 390x700 fits without vertical scrolling.
   GitHub:
   <https://github.com/greyshine/tiktaktoe-vue/actions/runs/50548516206>.
 
+### Post-version-1 addition — Shippable deployment artifact
+
+- [x] Bump package version to `1.0.0`
+- [x] Add `npm run package` to build and archive the static site with a checksum
+- [x] Document deployment and verify the extracted archive on its own
+
+**Artefacts:** `scripts/package.mjs`, `package.json`, `package-lock.json`,
+`README.md`, `.gitignore`, `AGENTS.md`
+
+**Result:** Requested by the user after version 1 so the finished game can be
+deployed to a server.
+
+- Package version bumped from `0.0.0` to `1.0.0` using
+  `npm version 1.0.0 --no-git-tag-version`, matching the completed version 1.
+- `npm run package` runs `npm run build` and then `scripts/package.mjs`. It
+  archives the built non-hidden files (`index.html`, `favicon.svg`, `assets/`)
+  at the archive root into `artifacts/tictactoe-1.0.0.tar.gz` (29.4 kB) and
+  writes `artifacts/tictactoe-1.0.0.tar.gz.sha256` with SHA-256
+  `2ee845228f1d9f19c0c472a222a86f5c8dabecc0ed896512bf2c0da30daed5dc`.
+- `artifacts/` is ignored by Git (generated output like `dist/`). Only static
+  files are shipped, so the server needs no Node.js or npm. Extracted files
+  must be served at the site root because asset URLs start with `/assets/`.
+  README now documents packaging, checksum verification, extraction and serving.
+- Verified the archive: `sha256sum -c` passed; `tar -tzf` listed the four files;
+  extracted it to a temporary folder, served it with Python's static HTTP
+  server on port 4180, and played an X win plus New round reset in the browser
+  — HTML, CSS, JS and favicon all returned 200, and there were no console
+  errors.
+- Checks: Prettier check, `npm run type-check`, `npm run test:unit -- --run`
+  (55 tests), `npm run lint`, `npm run build` and `npm ci --dry-run` all pass.
+
 ## Current status
 
-**Last completed:** Step 8 — reviewed, documented, tested and automated; version 1 complete
-**Next step:** Version 1 is done — no required work remains. Optional future
-ideas outside version 1 scope: public hosting, computer opponent, online
-multiplayer, saved scores.
+**Last completed:** Post-version-1 addition — shippable deployment artifact (`npm run package`)
+**Next step:** Copy `artifacts/tictactoe-1.0.0.tar.gz` and its `.sha256` file to
+the server, verify the checksum, extract into the web server's document root
+and serve it. No code work remains for version 1.
 
 The game runs locally at `http://localhost:5173` (`npm run dev`); stop it with
-`Ctrl+C` in its terminal. Use `npm run preview` to inspect the production
-`dist/` build at `http://localhost:4173`. All version 1 checklist items are
-ticked; automated checks run on GitHub Actions for every push to `main` and
-every pull request.
+`Ctrl+C` in its terminal. Package version is `1.0.0`. `npm run build` writes
+production files to `dist/` and `npm run package` also writes the deployable
+archive and checksum to `artifacts/` (both generated folders are ignored by
+Git). Use `npm run preview` to inspect the production build at
+`http://localhost:4173`. All version 1 checklist items are ticked; automated
+checks run on GitHub Actions for every push to `main` and every pull request.
+Public hosting is not set up by this project.
 
 Repository: <https://github.com/greyshine/tiktaktoe-vue> (public, branch `main`,
 remote `origin`). Git identity is configured as `greyshine
@@ -308,3 +343,6 @@ Add questions here when we pause something to decide later.
 - **Repository (repo):** the project plus its Git history, locally or on GitHub.
 - **Remote:** a repository stored somewhere else, such as GitHub.
 - **CI (continuous integration):** automated checks that run on GitHub after each push.
+- **Deployment artifact:** a ready-to-serve bundle of the built site (here a `.tar.gz` archive containing HTML, CSS, JS and the favicon). A static web server only needs to send these files; it does not run Node.js.
+- **Archive (`.tar.gz`):** one compressed file holding several files and folders. `tar -xzf` unpacks it.
+- **Checksum (SHA-256):** a fingerprint of a file used to confirm it arrived intact. `sha256sum -c` compares the file against the fingerprint stored in the `.sha256` file.

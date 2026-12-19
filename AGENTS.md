@@ -36,6 +36,8 @@ Run these from the project root:
 - `npm run lint` — run oxlint and ESLint with automatic fixes
 - `npm run format` — format `src/` with Prettier
 - `npm run build` — type-check and build production files into `dist/`
+- `npm run package` — build and create the deployable `.tar.gz` archive and
+  `.sha256` checksum in `artifacts/` (generated, ignored by Git)
 - `npm run preview` — serve the production build locally
 - `.github/workflows/ci.yml` — GitHub Actions runs type-check, tests, lint and
   build on pushes to `main` and on pull requests
